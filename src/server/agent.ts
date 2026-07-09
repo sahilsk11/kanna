@@ -240,6 +240,20 @@ export class AgentCoordinator {
     this.onStateChange(chatId, options)
   }
 
+  private refreshClaudeModelCatalog(session: ClaudeSessionHandle) {
+    if (!session.supportedModels) return
+    void session.supportedModels()
+      .then((models) => {
+        if (applyClaudeSdkModels(models)) {
+          this.emitStateChange(undefined, { immediate: true })
+        }
+      })
+      .catch((error) => {
+        const message = error instanceof Error ? error.message : String(error)
+        this.reportBackgroundError?.(`[claude-models] failed to refresh Claude model catalog: ${message}`)
+      })
+  }
+
   getActiveTurnProfile(chatId: string): SendToStartingProfile | null {
     const active = this.activeTurns.get(chatId)
     if (!active?.clientTraceId || active.profilingStartedAt === undefined) {

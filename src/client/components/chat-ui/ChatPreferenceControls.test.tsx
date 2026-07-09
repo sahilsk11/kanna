@@ -70,6 +70,7 @@ describe("ChatPreferenceControls", () => {
     expect(html).not.toContain("Plan Mode")
   })
 
+
   test("renders Fable as a Claude model option", () => {
     const html = renderToStaticMarkup(
       <ChatPreferenceControls
