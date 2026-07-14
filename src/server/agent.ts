@@ -18,9 +18,7 @@ import type { HarnessToolRequest, HarnessTurn } from "./harness-types"
 import type { OpenCodeServerManager } from "./opencode-server"
 import { fallbackTitleFromMessage } from "./generate-title"
 import { logClaudeSteer } from "./providers/claude-provider"
-import {
-  type ClaudeSessionHandle,
-} from "./providers/claude-session"
+import type { ClaudeSessionHandle } from "./providers/claude-session"
 import { createServerProviders } from "./providers/create-providers"
 import { logSendToStartingProfile } from "./providers/profiling"
 import type { ServerProviderRegistry } from "./providers/registry"
@@ -238,20 +236,6 @@ export class AgentCoordinator {
 
   private emitStateChange(chatId?: string, options?: { immediate?: boolean }) {
     this.onStateChange(chatId, options)
-  }
-
-  private refreshClaudeModelCatalog(session: ClaudeSessionHandle) {
-    if (!session.supportedModels) return
-    void session.supportedModels()
-      .then((models) => {
-        if (applyClaudeSdkModels(models)) {
-          this.emitStateChange(undefined, { immediate: true })
-        }
-      })
-      .catch((error) => {
-        const message = error instanceof Error ? error.message : String(error)
-        this.reportBackgroundError?.(`[claude-models] failed to refresh Claude model catalog: ${message}`)
-      })
   }
 
   getActiveTurnProfile(chatId: string): SendToStartingProfile | null {

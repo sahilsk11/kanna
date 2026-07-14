@@ -1,6 +1,8 @@
 import { describe, expect, test } from "bun:test"
 import {
+  CODEX_REASONING_OPTIONS,
   DEFAULT_OPENCODE_MODEL,
+  getProviderCatalog,
   deriveClaudeModelLabel,
   normalizeClaudeModelId,
   normalizeCodexModelId,
@@ -24,7 +26,19 @@ describe("shared model normalization", () => {
 
   test("normalizes legacy Codex aliases and defaults to the latest catalog model", () => {
     expect(normalizeCodexModelId()).toBe("gpt-5.5")
+    expect(normalizeCodexModelId("gpt-5.6-sol")).toBe("gpt-5.6-sol")
+    expect(normalizeCodexModelId("gpt-5.6-terra")).toBe("gpt-5.6-terra")
+    expect(normalizeCodexModelId("gpt-5.6-luna")).toBe("gpt-5.6-luna")
     expect(normalizeCodexModelId("gpt-5-codex")).toBe("gpt-5.3-codex")
+  })
+
+  test("lists GPT-5.6 Codex models before older catalog entries", () => {
+    expect(getProviderCatalog("codex").models.slice(0, 3).map((model) => model.id)).toEqual([
+      "gpt-5.6-sol",
+      "gpt-5.6-terra",
+      "gpt-5.6-luna",
+    ])
+    expect(CODEX_REASONING_OPTIONS.map((option) => option.id)).toContain("max")
   })
 
   test("normalizes OpenCode defaults while preserving model ids from discovery", () => {

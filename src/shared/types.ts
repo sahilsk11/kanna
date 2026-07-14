@@ -175,6 +175,7 @@ export const CODEX_REASONING_OPTIONS = [
   { id: "medium", label: "Medium" },
   { id: "high", label: "High" },
   { id: "xhigh", label: "XHigh" },
+  { id: "max", label: "Max" },
 ] as const satisfies readonly ProviderEffortOption[]
 
 export type ClaudeReasoningEffort = (typeof CLAUDE_REASONING_OPTIONS)[number]["id"]
@@ -308,6 +309,9 @@ export const PROVIDERS: ProviderCatalogEntry[] = [
     defaultModel: "gpt-5.5",
     supportsPlanMode: true,
     models: [
+      { id: "gpt-5.6-sol", label: "GPT-5.6 Sol", supportsEffort: false },
+      { id: "gpt-5.6-terra", label: "GPT-5.6 Terra", supportsEffort: false },
+      { id: "gpt-5.6-luna", label: "GPT-5.6 Luna", supportsEffort: false },
       { id: "gpt-5.5", label: "GPT-5.5", supportsEffort: false },
       { id: "gpt-5.4", label: "GPT-5.4", supportsEffort: false },
       { id: "gpt-5.3-codex", label: "GPT-5.3 Codex", supportsEffort: false, aliases: ["gpt-5-codex"] },

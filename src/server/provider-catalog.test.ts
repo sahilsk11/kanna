@@ -62,10 +62,22 @@ describe("provider catalog normalization", () => {
       fastMode: true,
     })
     expect(codexServiceTierFromModelOptions(normalized)).toBe("fast")
+
+    expect(normalizeCodexModelOptions({
+      codex: {
+        reasoningEffort: "max",
+      },
+    })).toEqual({
+      reasoningEffort: "max",
+      fastMode: false,
+    })
   })
 
   test("normalizes server model ids through the shared alias catalog", () => {
     expect(normalizeServerModel("codex")).toBe("gpt-5.5")
+    expect(normalizeServerModel("codex", "gpt-5.6-sol")).toBe("gpt-5.6-sol")
+    expect(normalizeServerModel("codex", "gpt-5.6-terra")).toBe("gpt-5.6-terra")
+    expect(normalizeServerModel("codex", "gpt-5.6-luna")).toBe("gpt-5.6-luna")
     expect(normalizeServerModel("claude", "fable")).toBe("fable")
     expect(normalizeServerModel("claude", "opus")).toBe("claude-opus-4-8")
     expect(normalizeServerModel("codex", "gpt-5-codex")).toBe("gpt-5.3-codex")
